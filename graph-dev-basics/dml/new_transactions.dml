@@ -1,0 +1,12 @@
+record
+  integer(8) invoice_no = 0;
+  date("YYYYMMDD") transaction_date = ""; 
+  decimal(4) store_no = 0000;
+  string(50) firstname = "";
+  string(50) lastname = "";
+  string(50) product_name = "";
+  real(8) quantity = 0.0;
+  decimal(9.2) transaction_amt = 0.0;
+  string(100) salesperson = "";
+end;
+

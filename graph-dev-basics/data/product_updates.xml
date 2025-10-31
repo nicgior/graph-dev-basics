@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+<product>
+<product_cd>ANQ1758</product_cd>
+<product_name>15/16 in. Screwdriver</product_name>
+<whs_price>8.57</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>BCP3953</product_cd>
+<product_name>5/8 in. Drillbit</product_name>
+<whs_price>.79</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>CHF1406</product_cd>
+<product_name>Vise Grip Pliers</product_name>
+<whs_price>5.25</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>CHF1407</product_cd>
+<product_name>Needlenose Pliers</product_name>
+<whs_price>3.25</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>FOH9832</product_cd>
+<product_name>13/16 in. Screwdriver</product_name>
+<whs_price>3.99</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>MES1017</product_cd>
+<product_name>Wooden Hammer</product_name>
+<whs_price>8.52</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>OOO6688</product_cd>
+<product_name>5/26 in. Drillbit</product_name>
+<whs_price>.39</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>RCD2594</product_cd>
+<product_name>5/26 in. Screw</product_name>
+<whs_price>.39</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>SHV0285</product_cd>
+<product_name>13/16 in Drywall</product_name>
+<whs_price>3.79</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+<product>
+<product_cd>TWO7251</product_cd>
+<product_name>3/4 in. Bolt</product_name>
+<whs_price>.29</whs_price>
+<last_modified_date>20091210</last_modified_date>
+</product>
+</root>

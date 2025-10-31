@@ -1,0 +1,13 @@
+type address_t = 
+record
+  string("|") address = "";
+  string("|") city = "";
+  string(2) state = "";
+  decimal(5) zipcode = "";
+end;
+
+type full_name_t = 
+record
+  string("|") firstname = "";
+  string("|") lastname = "";
+end;

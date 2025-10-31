@@ -1,0 +1,9 @@
+record
+  decimal(10) cust_id = 0000000000;
+  string("|") firstname = "";
+  string("|") lastname = "";
+  string("|") address = "";
+  string("|") city = "";
+  string(2) state;
+  decimal(5) zipcode;
+end("\n")

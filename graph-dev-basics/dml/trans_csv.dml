@@ -1,0 +1,12 @@
+record
+  decimal(",") transaction_id = 0;
+  decimal(",") invoice_no = 0;
+  date("YYYYMMDD")(",") transaction_date = ""; 
+  decimal(",") store_no = 0000;
+  decimal(",") customer_id = 0000000000;
+  string(",") product_cd = "";
+  decimal(",") quantity = 0.0;
+  decimal(",") transaction_amt = 0.0;
+  string("\n") salesperson = NULL("");
+end;
+

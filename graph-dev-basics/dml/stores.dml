@@ -1,0 +1,8 @@
+record
+  decimal(4) store_no = 000;
+  string("|") store_manager = "";
+  string("|") address = "";
+  string("|") city = "";
+  string(2) state = "";
+  decimal(5) zipcode = "";
+end("\n")

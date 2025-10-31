@@ -1,0 +1,21 @@
+PROJECT_DIR|ELn|||
+AI_DML|En|||$PROJECT_DIR/dml
+AI_XFR|En|||$PROJECT_DIR/xfr
+RUN|En|||$PROJECT_DIR/run
+AI_COMPONENTS|n|||$PROJECT_DIR/components
+AI_DB|En|||$PROJECT_DIR/db
+AI_MP|En|||$PROJECT_DIR/mp
+AI_SERIAL|n|||$PROJECT_DIR/data
+AI_MFS_DEPTH|FK|||2
+AI_MFS|n|||$PROJECT_DIR/mfs/mfs_${AI_MFS_DEPTH}way
+AI_MFS_COMPUTE|n|||$PROJECT_DIR/mfs/mfs_4way
+AI_XML|Rn|||$PROJECT_DIR/xml
+AI_SERIAL_TEMP|Rn|||$PROJECT_DIR/temp
+ID|n|||$( id )
+USERNAME|Rnd|||AB_PARAMETER_ENV
+USERNAME:eme||||username
+USERNAME:sandbox||||$[ begin\r\n        let int first_paren = string_index(ID, "(");\r\n        let int second_paren = string_index(ID, ")");\r\n        result :: string_substring(ID, first_paren+1, second_paren-first_paren-1);\r\nend ]
+DB_SUFFIX|REn|||$[ "_" + re_replace(string_substring(USERNAME, 1, 8), "[^a-zA-Z0-9_]", "_") ]
+UPDATE_SQL|RKfj|sql||$AI_DB/update_products.sql
+INSERT_SQL|RKfj|sql||$AI_DB/insert_products.sql
+!suppress_restriction_warnings|Pn|||true

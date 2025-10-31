@@ -1,0 +1,12 @@
+record
+  integer(4) customer_id;
+  string(7) product_cd;
+  date("YYYYMMDD") transaction_date;
+  decimal(9.2) transaction_amt;
+  integer(4) quantity;
+  decimal(4) store_no;
+  integer(4) transaction_id;
+  integer(4) invoice_no;
+  string(integer(4)) salesperson;
+end
+

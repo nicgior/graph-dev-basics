@@ -1,0 +1,13 @@
+
+
+record
+  little endian integer(8) invoice_no = 0;
+  decimal(10.2) invoice_total;
+  decimal(10) customer_id;
+  string("\001") full_name;
+  string("\001") address = "";
+  string("\001") city;
+  string(2) state;
+  decimal(5) zipcode;
+  string("\001") store_manager = NULL;
+end;

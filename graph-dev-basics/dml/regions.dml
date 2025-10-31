@@ -1,0 +1,8 @@
+record
+  decimal(4) store_no;
+  decimal(1) region_code;
+  string("\0") region_name;
+  string(2) state;
+  string(1) newline;
+end;
+

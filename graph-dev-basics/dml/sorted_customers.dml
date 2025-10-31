@@ -1,0 +1,9 @@
+record
+  integer(4) customer_id;
+  string(integer(4)) firstname;
+  string(integer(4)) lastname;
+  string(integer(4)) address;
+  string(integer(4)) city;
+  string(2) state;
+  decimal(5) zipcode;
+end

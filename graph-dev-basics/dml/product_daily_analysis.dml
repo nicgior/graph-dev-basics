@@ -1,0 +1,6 @@
+record
+  string(7) product_cd;
+  string(",", maximum_length=250) product_name;
+  decimal(1) day_of_week_modified;
+end;
+

@@ -1,0 +1,5 @@
+record
+  decimal(5) zipcode = 00000;
+  decimal(9.2) transaction_amt = 0.0;
+  string(7) product_cd = "";
+end;

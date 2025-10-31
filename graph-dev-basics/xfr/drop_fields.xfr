@@ -1,0 +1,6 @@
+out :: reformat(in) =
+begin
+  out.cust_id :: in.cust_id;
+  out.lastname :: in.lastname;
+  out.zipcode :: in.zipcode;
+end;

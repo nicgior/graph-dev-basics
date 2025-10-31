@@ -1,0 +1,30 @@
+record
+  ebcdic string(1) rec_type;
+
+  if (rec_type == "H")
+  record
+    ebcdic string(8) file_date;
+    ebcdic string(8) filename;
+  end header;
+
+  if (rec_type == "I")
+  record
+    big endian integer(8) invoice_no = 0;
+    ebcdic string(8) transaction_date = ""; 
+    ebcdic decimal(4) store_no = 0000;
+    ebcdic decimal(10) customer_id = 0000000000;
+    ebcdic string("\0") salesperson = NULL("");
+    ebcdic decimal(9.2) invoice_amt = 0.0;
+    record
+      ebcdic string(7) product_cd = "";
+      big endian real(8) quantity = 0.0;
+      ebcdic decimal(9.2) transaction_amt = 0.0;
+    end [big endian integer(4)]  items =  allocate();
+  end invoice;
+  
+  if (rec_type == "T")
+  record
+    ebcdic decimal(10) num_invoices;
+    ebcdic decimal(9.2)  total_sales;
+  end trailer;
+end

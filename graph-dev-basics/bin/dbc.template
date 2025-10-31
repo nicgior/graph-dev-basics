@@ -1,0 +1,279 @@
+##########################################################################
+## Database configuration information -- postgresql
+##
+## Edit and save this file with the extension '.dbc'.
+##
+## The lines have the format 'TAG: VALUE'. The tag must be at the beginning of 
+## a line and be immediately followed by the ':' (colon) character.
+##
+## Whitespace characters between the tag name+colon and value are ignored.
+## Whitespace characters in the tag value separate elements of a "list value".
+## Lines beginning with the '#' (pound) characters are ignored.
+##########################################################################
+
+## ==== Target settings ====
+
+## ---- Common ----
+
+dbms: postgresql
+## (Required; has to be 'postgresql', for this database.)
+
+db_nodes: localhost
+## (Required; a space-separated list.) The hosts where the database components run.
+
+db_name: TEMPLATE_DB_NAME
+## (Required.) The database name.
+
+## ---- API mode ----
+
+db_version: 8.4
+## (Optional and used in API mode only.) The ODBC Level to use.
+## If not specified, the ODBC driver manager selects the highest level supported by the driver.
+## There is no reason to set this tag, other than for exploration purposes.
+
+## ---- Utility mode ----
+
+db_home: TEMPLATE_AB_HOME/lib/postgresql
+## (Optional) Path to the application's client installation directory; if not specified, PATH is
+## searched for utilities. Double quote the path with spaces inside.
+
+db_server_host: localhost
+## (Required when utilities (e.g. 'psql') are to be run.)
+## The database master server host name.
+
+db_server_port: TEMPLATE_PORT
+## (Optional and used by utilities (e.g. 'psql').)
+## The database master server port number.
+
+psql_pgpass_file: ${AI_DB}/.pgpass.conf
+## (Optional.) If specified, the path to the file containing the authentication information
+## to be used by 'psql'; when this tag is not set, 'psql' uses the '~/.pgpass' file on Unix
+## and '.pgpass.conf' file in the "application data" folder on Windows.  Consult 'psql'
+## documentation regarding the syntax and necessary file mode information for this file.
+## Use direct slash as the path separator (even on Windows); double-quote paths with internal spaces.
+
+## ==== Character set ====
+
+db_character_set: TEMPLATE_CHAR_SET
+## (Optional.) Set the value to the character set to use in DML generation.
+## Note that the tag's value may not match the character set name in the
+## target database.  The most common choices here are:
+##   a. Don't use this tag -- use the client's platform-native character set.
+##   b. utf8 or utf-8 -- use it with UTF8 databases.
+##   c. iso-8859-1 -- use it with ISO 8859-1 (a.k.a. Latin-1) and ASCII databases.
+## The interpretation of this tag's value is case-insensitive.
+
+## minimal_charset: 
+## (Optional; defaults to 'true'.)
+## If the value is false, generated DML tags string-like data fields with
+## the explicit character set.  By default, fields of non-string types such as
+## decimal, date and datetime will not be marked with the explicit character set.
+## For dml records that have a relatively large number of decimal,
+## date and/or datetime fields setting this tag to true (or leaving it
+## unset) can have a substantial beneficial effect on performance.
+
+## == Generic DBC settings ==
+
+user: TEMPLATE_USER
+encrypted_password: TEMPLATE_PASSWORD
+## If your database connection requires a username and
+## password, then uncomment the preceding tags and enter
+## the appropriate values.  If a password is to be specified, 
+## it should be encrypted with the "m_password" utility and 
+## the resulting string should be given as the value to the
+## "encrypted_password" tag.  Alternatively, the password
+## can be specified in plain text with the "password" tag.
+## If both "encrypted_password" and "password" tags are 
+## specified, "encrypted_password" is ignored.  You can use
+## environment variables instead of values. Use ${} to surround
+## each environment variable. For example:
+## user:      ${MY_USERNAME}
+## encrypted_password:  ${MY_ENCRYPTED_PASSWORD}
+
+case: lower
+## The default value lower causes the database package to
+## generate DML in lower case. If you want the database
+## package to generate DML in upper case, change the value to
+## upper. For example:
+## case: upper
+## If you want the database package to preserve the case
+## as it is returned from the database system, change the
+## value to mixed.  For example:
+## case: mixed
+
+column_delimiter: \x01
+## The default value is .  If you want to change
+## the value, then uncomment the preceding tag and
+## set column_delimiter to the default value you want.
+
+## default_date_format: 
+## Use this default date format when generating DML for database types
+## which are equivalent to the DML DATE type. For example:
+## default_date_format: YYYYMMDD
+
+## default_datetime_format: 
+## Use this default datetime format when generating DML for database types
+## which are equivalent to the DML DATETIME type. For example:
+## default_datetime_format: YYYYMMDD HH24:MI:SS
+## 
+## For Oracle:
+##   Your settings of default_datetime_format will be used for
+##   Oracle TIMESTAMP columns and default_date_format for Oracle DATE columns.
+##   If you set both tags (and AB_COMPATIBILITY is 2.14 or later) then
+##   dml for DATE columns will be based on default_date_format unless
+##   you also include this line in the dbc file:
+##      environment: AB_IDB_DATE_FORMAT_PREFERRED=false
+
+generate_dml_with_nulls: true
+## If the value is true, the database automatically
+## generates DML NULL() for database columns which allow NULL.
+
+## default_null_value: 
+## When delimited DML is generated, fields which can be NULL 
+## are given a default value of the empty string ("").
+## Databases which distinguish between NULL and the empty 
+## string may require a specific NULL default value other than the
+## empty string when using utility loaders or unloaders.
+
+field_type_preference: delimited
+## Identifies the rules used when generating dml for the
+## database components.  For most of the supported databases
+## only 'delimited' is supported for the utility loaders.
+## The supported values for this tag are delimited, variable and fixed.
+
+## fixed_size_dml: false
+## If the value is false, the database generates delimited
+## types whenever possible. We recommend that this value
+## remain false and that you use delimited DML for database
+## interaction, in order to represent NULLs as zero-length
+## data.
+## This tag is deprecated - please use the field_type_preference tag instead.
+
+treat_blanks_as_null: true
+## If the value is true, the itable component unloads NULLs
+## as blanks for fixed size fields when possible, and,
+## similarly, the otable component treats input with
+## all blanks as NULL when possible. Because not all databases
+## allow this type of interface, we recommend that you use
+## delimited fields instead of fixed size fields.
+
+oldstyle_emptystring_as_null: false
+## Set to true for the behavior used in older releases.
+## If the value is true when writing delimited data to a table and
+## the dml definition of the field does not include a NULL value,
+## then zero-length strings will be written to the table as NULL as
+## if the dml field definition had included '= NULL("")'.
+## This tag is ignored if AB_COMPATIBILITY is set to a value earlier 
+## than 2.12.
+## It is recommended that oldstyle_emptystring_as_null be set
+## to false when the generate_dml_with_nulls tag is set to true.
+
+fully_qualify_dml: false
+## If the value is true record formats will be generated with fully
+## qualified dml.  I.e. all fields will have an explicit character set
+## and all integer fields will have an explicit endianness.
+
+dml_with_maximum_length: true
+## If the value is true, variable-length fields in record formats will be
+## generated with explicit maximum_length qualifiers based on size 
+## information obtained from the database for the corresponding
+## columns.
+
+interface: default
+##   WARNING: The 'interface' tag is only used with database
+##            components generated by GUI releases earlier
+##            than 1.8.25.  Beginning with GUI 1.8.25,
+##            use the interface parameter on each database
+##            component to choose an interface.
+## Each database usually provides multiple interfaces to perform
+## any one task.  For example, databases usually allow two ways
+## to load data: via a load utility, or transactional APIs.
+## The setting of this tag affects which interface will be used for all
+## IDB database components.  The default setting will typically
+## use the best performing interface for this database on a
+## component-by-component basis.
+## If you wish to have all components use the API interface
+## then set this value to api.  For example:
+## interface: api
+
+## client_version: 
+## If the version of the local client software used to
+## connect to the database is different from the
+## version of the database server version to which
+## you are connecting, then uncomment this tag and
+## enter the version of the local client software.
+
+generate_floating_decimals: true
+## Set this tag to true to cause delimited dml generated for 
+## decimal columns to be in a floating decimal point
+## format, i.e. without an implicit or explicit specification
+## of scale.  This form was standard in Co>Operating
+## System releases prior to 2.15.  The default value is false.
+
+## environment: 
+## Uncomment this tag to set or propagate environment variables
+## to all database components. Use the following form:
+## environment:  <env-var>=<value>
+
+## max_data_size: 
+## Uncomment this tag to specify the maximum expected size of the data per field.
+## This can be used for varying length fields (like VARCHAR) which
+## need an internal maximum size to allocate (defaults to 100000).
+
+## rowset_size: 
+## The array size for receiving query result sets; defaults to 1000
+## for most operations.  Given a certain query result set, increasing
+## this size will decrease the number of fetches in which the results
+## will be brought to the client, cutting down on the number of
+## communication acts between the client and server.  This may lead
+## in noticeable performance improvements in the environments with
+## high network latency.
+
+## rows_per_commit: 
+## Uncomment this tag to specify a default for the commit size
+## of appropriate components.
+## We recommend leaving this commented out for most cases and
+## supplying the commit size via the component parameter.
+
+## commit_table: 
+## Uncomment this tag to set the name of the commit table to be used. This is 
+## required if rows_per_commit is non-zero.
+
+## array_interface_buffer_size: 
+## Uncomment this tag to set the array size while binding input parameters
+## in prepared statements; defaults to 4096.  This is only used by Output Table
+## and (when possible) Update Table for databases that support api-level
+## batch loads and updates.
+
+## catalog_query_unconvertible_replacement_string:
+## If set, the value of this tag is used in an internal call to the
+## string_convert_explicit dml function when it is invoked on the results
+## of calls that database components make to the database catalog.
+## Its default value is "#" (without the quotes).
+
+## catalog_sql_corrupt_replacement_string:
+## If set, the value of this tag is used in an internal call to the
+## string_cleanse dml function when it is invoked on the results of
+## calls that database components make to the database catalog.  Its
+## default value is "!" (without the quotes).
+
+## add_false_predicate_to_select_for_describe: 
+## If set to 'true', SELECT statements used internally for finding information about table
+## columns will be modified by appending 'WHERE 1=0', in order to avoid the real selecting
+## and fetching data, which some database client libraries do in preparing a SQL statement,
+## or to pacify database monitoring software that doesn't like unqualified SELECTs from
+## large tables. For MySQL, PostgreSQL and Greenplum, 'WHERE 1=0' is appended to such
+## statements without regard to this tag.
+
+## session_startup_sql: 
+## When uncommented and set, the specified sql statement will be executed
+## at the time that connection is made to the database. 
+## The expected use for this tag is to execute statements
+## which set the session environment.
+## Use multiple instances of this tag to execute multiple sql statements
+##
+## This is generally only useful for api mode operations.
+
+## 26 sept 2018 -- chf
+## added this tag to avoid the 'dangerous key casting' error in the design_unnecessary_sorts graph
+generate_sign_reserved_decimals: false

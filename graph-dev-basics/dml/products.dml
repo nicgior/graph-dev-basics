@@ -1,0 +1,6 @@
+record
+  string(7) product_cd = "";
+  string(",") product_name = "";
+  ebcdic decimal(9.2) whs_price = 0.0;
+  date("YYYYMMDD") last_modified_date = "20010101";
+end

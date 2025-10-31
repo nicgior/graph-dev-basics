@@ -1,0 +1,13 @@
+
+
+record
+  little endian integer(8) transaction_id = 0; /* nice field*/
+  little endian integer(8) invoice_no = 0;
+  date("YYYYMMDD") transaction_date = ""; /* another nice field*/
+  decimal(4) store_no = 0000;
+  decimal(10) customer_id = 0000000000;
+  string(7) product_cd = "";
+  little endian real(8) quantity = 0.0;
+  decimal(9.2) transaction_amt = 0.0;
+  string("\0") salesperson = NULL("");
+end;
